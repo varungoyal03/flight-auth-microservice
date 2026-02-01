@@ -6,6 +6,7 @@ const {AuthRequestMiddleware } = require('../../middlewares');
 const router = express.Router();
 
 router.post('/signup', AuthRequestMiddleware.validateCreateRequest, UserController.signup);
+router.post('/signin', AuthRequestMiddleware.validateCreateRequest, UserController.signin);
 
 
 module.exports = router;
