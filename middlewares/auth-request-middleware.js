@@ -26,6 +26,33 @@ function validateCreateRequest(req, res, next) {
     next();
 }
 
+
+async function checkAuth(req, res, next) {
+    try {
+     
+        const authHeader = req.headers.authorization;
+
+        if (!authHeader || !authHeader.startsWith('Bearer ')) {
+            return res.status(401).json({ message: 'Authorization token missing' });
+        }
+
+        const token = authHeader.split(' ')[1];
+        
+    
+        const response = await UserService.isAuthenticated(token);
+
+        if(response) {
+            req.user = response; // Set the user id int he req object
+            next();
+        }
+    } catch (error) {
+        return res.status(error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR).json(error);
+    }
+    
+}
+
+
 module.exports = {
-    validateCreateRequest
+    validateCreateRequest,
+    checkAuth
 }
