@@ -1,16 +1,19 @@
 const { StatusCodes } = require('http-status-codes');
 const user = require('../models/user');
-const { UserRepository } = require('../repositories');
+const { UserRepository,RoleRepository } = require('../repositories');
 const AppError = require('../utils/errors/app-error');
-const { Auth } = require('../utils/common');
+const { Auth,Enums } = require('../utils/common');
 
 
 const userRepo = new UserRepository();
+const roleRepo = new RoleRepository();
 
 
 async function createUser(data) {
     try {
         const user = await userRepo.create(data);
+        const role = await roleRepo.getRoleByName(Enums.USER_ROLE_ENUMS.CUSTOMER);
+        user.addRole(role);
     
         return user;
     } catch(error) {
@@ -79,8 +82,31 @@ async function isAuthenticated(token) {
         throw new AppError('Something went wrong', StatusCodes.INTERNAL_SERVER_ERROR);
     }
 }
+
+async function addroleToUser(data) {
+    try {
+        const user = await userRepo.get(data.id);
+
+        if(!user) {
+            throw new AppError('No user found for the provided email', StatusCodes.NOT_FOUND);
+        }
+
+        const role = await roleRepo.getRoleByName(data.role);
+
+        if(!role) {
+            throw new AppError('No user found for the provided role', StatusCodes.NOT_FOUND);
+        }
+        user.addRole(role);
+        return user;
+    } catch (error) {
+        if(error instanceof AppError) throw error;
+        console.log(error);
+        throw new AppError('Something went wrong', StatusCodes.INTERNAL_SERVER_ERROR);
+    }
+}
 module.exports = {
     createUser,
     signin,
-    isAuthenticated
+    isAuthenticated,
+    addroleToUser
 }   
