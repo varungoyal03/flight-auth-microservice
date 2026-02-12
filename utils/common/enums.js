@@ -1,11 +1,10 @@
-const SEAT_TYPE = {
-    BUSINESS: 'business',
-    ECONOMY: 'economy',
-    FIRST_CLASS: 'first-class',
-    PREMIUM_ECONOMY: 'premium-economy'
-};
+USER_ROLE_ENUMS = {
+    ADMIN: 'admin',
+    CUSTOMER: 'customer',
+    FLIGHT_COMPANY: 'flight_company'
+}
 
 module.exports = {
-    SEAT_TYPE,
+    USER_ROLE_ENUMS,
     
 }
