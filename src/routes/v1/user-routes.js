@@ -7,6 +7,6 @@ const router = express.Router();
 
 router.post('/signup', AuthRequestMiddleware.validateCreateRequest, UserController.signup);
 router.post('/signin', AuthRequestMiddleware.validateCreateRequest, UserController.signin);
-
+router.post('/role', AuthRequestMiddleware.checkAuth, AuthRequestMiddleware.isAdmin, UserController.addroleToUser)
 
 module.exports = router;
